@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran - Pembagian Polinomial</title>
+    
+    <!-- Preload Critical Images untuk mencegah delay pada Splash Screen -->
+    <link rel="preload" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifd99P-a291JReoE9goam0beQDUKqD1cZe2ry2kPk0P4YozmlFLpkSxQIJZNMP3i3uBjYox8Ru7p6IBYso0DLNxrgJVEGUijmFPkUcRDjuq8ZpD5koiIk7VRjsbBMyrvS2q0ZRQ6Aey9NM1OLk-894w-V63TisT71tr7pLW-cBwKxyD5I3EaPCjApMvO8/s1376/48732.png" as="image">
+    <link rel="preload" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK6T5fffHhnI_L7euqGnnsVq0Ag6Bmo5npiugAI6YjSaUq-6V5hAatLq-IXF_E5FnqgN2JHWk4tv5DhunavcJ-YyUtptI8dBeF6OK3A3wlvbarfIU_4HT3oKDKm4MrJYZMhvCHDapsMbaah2zC-HJZhTsLgNnSGleY5YXIqwcJAZX-f4usD5lHKgDU9RA/s250/49584.png" as="image">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e3a8a', // Blue 900
+                        'secondary-blue': '#1d4ed8', // Blue 700
+                        'primary-red': '#dc2626', // Red 600
+                        'primary-gold': '#fbbf24', // Amber 400
+                        'dark-gold': '#d97706', // Amber 600
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for content area */
+        .custom-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #1e3a8a; 
+            border-radius: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #dc2626; 
+        }
+        .horner-table td {
+            text-align: center;
+            padding: 0.5rem 1rem;
+            min-width: 50px;
+        }
+        .horner-bottom {
+            border-top: 2px solid #000;
+        }
+        .horner-vertical {
+            border-left: 2px solid #000;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 overflow-hidden" id="main-body">
+
+    <!-- SPLASH SCREEN (Tampil Instan, Hilang Instan) -->
+    <!-- Ditambahkan bg-primary-blue sebagai fallback selagi gambar ditarik dari server -->
+    <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center text-white bg-primary-blue bg-cover bg-center bg-no-repeat" style="background-image: linear-gradient(rgba(30, 58, 138, 0.85), rgba(30, 58, 138, 0.85)), url('https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEifd99P-a291JReoE9goam0beQDUKqD1cZe2ry2kPk0P4YozmlFLpkSxQIJZNMP3i3uBjYox8Ru7p6IBYso0DLNxrgJVEGUijmFPkUcRDjuq8ZpD5koiIk7VRjsbBMyrvS2q0ZRQ6Aey9NM1OLk-894w-V63TisT71tr7pLW-cBwKxyD5I3EaPCjApMvO8/s1376/48732.png');">
+        <div class="bg-white p-2 rounded-full border-4 border-primary-gold shadow-2xl mb-6 animate-bounce">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK6T5fffHhnI_L7euqGnnsVq0Ag6Bmo5npiugAI6YjSaUq-6V5hAatLq-IXF_E5FnqgN2JHWk4tv5DhunavcJ-YyUtptI8dBeF6OK3A3wlvbarfIU_4HT3oKDKm4MrJYZMhvCHDapsMbaah2zC-HJZhTsLgNnSGleY5YXIqwcJAZX-f4usD5lHKgDU9RA/s250/49584.png" alt="Logo MathEdu" class="w-32 h-32 object-contain">
+        </div>
+        <h1 class="text-5xl font-extrabold text-primary-gold mb-2 drop-shadow-md">ZonaMath</h1>
+        <p class="text-lg text-blue-200 font-semibold mb-1">Pembelajaran Interaktif Fase F</p>
+        <p class="text-md text-white mb-6">Materi: Pembagian Polinomial</p>
+        
+        <!-- Form Input Identitas -->
+        <div class="mb-8 w-full max-w-sm space-y-4 bg-white/20 p-6 rounded-xl backdrop-blur-sm border border-white/30 shadow-lg">
+            <div>
+                <label class="block text-sm font-bold mb-1 text-primary-gold drop-shadow-md">Nama Lengkap</label>
+                <input type="text" id="input-nama" placeholder="Masukkan nama Anda..." class="w-full px-4 py-2 rounded-lg text-gray-800 border-2 border-transparent focus:outline-none focus:border-primary-gold shadow-inner">
+            </div>
+            <div>
+                <label class="block text-sm font-bold mb-1 text-primary-gold drop-shadow-md">Kelas</label>
+                <input type="text" id="input-kelas" placeholder="Misal: XI MIPA 1..." class="w-full px-4 py-2 rounded-lg text-gray-800 border-2 border-transparent focus:outline-none focus:border-primary-gold shadow-inner">
+            </div>
+        </div>
+
+        <button onclick="startApp()" class="bg-primary-red hover:bg-red-700 text-white font-bold py-3 px-8 rounded-full border-2 border-primary-gold shadow-[0_0_15px_rgba(251,191,36,0.6)] transform transition hover:scale-105 flex items-center space-x-2">
+            <span>Mulai Belajar</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </button>
+    </div>
+
+    <!-- 16:9 Container -->
+    <div class="relative w-full max-w-[1280px] aspect-video bg-white shadow-2xl rounded-2xl overflow-hidden flex flex-col border-4 border-primary-blue">
+        
+        <!-- HEADER -->
+        <header class="bg-primary-blue text-white flex justify-between items-center px-6 py-3 shadow-md relative z-20 border-b-4 border-primary-gold">
+            <!-- Left: Logo -->
+            <div class="flex items-center space-x-3">
+                <div class="bg-white p-1 rounded-full border-2 border-primary-red w-11 h-11 flex justify-center items-center overflow-hidden">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiK6T5fffHhnI_L7euqGnnsVq0Ag6Bmo5npiugAI6YjSaUq-6V5hAatLq-IXF_E5FnqgN2JHWk4tv5DhunavcJ-YyUtptI8dBeF6OK3A3wlvbarfIU_4HT3oKDKm4MrJYZMhvCHDapsMbaah2zC-HJZhTsLgNnSGleY5YXIqwcJAZX-f4usD5lHKgDU9RA/s250/49584.png" alt="Logo MathEdu" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-primary-gold uppercase tracking-wider">ZonaMath</h1>
+                    <p class="text-xs text-blue-200">Pembelajaran Interaktif Fase F</p>
+                </div>
+            </div>
+
+            <!-- Right: Profile Silhouette -->
+            <div class="relative flex items-center space-x-3">
+                <div class="hidden md:block text-right mr-2">
+                    <p class="text-sm font-bold text-primary-gold" id="header-user-name">Siswa</p>
+                    <p class="text-xs text-blue-200" id="header-user-class">Kelas</p>
+                </div>
+                <button onclick="toggleProfile()" class="flex items-center justify-center w-12 h-12 rounded-full bg-primary-red border-2 border-primary-gold hover:bg-red-700 transition shadow-lg focus:outline-none overflow-hidden">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlOMctj286sIZWWh58vI1lrqh5TnXsA6eqNkSWYcl6SIzGx3BVSMmXuh3xcyo4G7Ta8PpGqoGnozUeCWBzXqtUu1y3xhyFFKp96RXH4yTFj5y6MP-M2TN_QS_RfrA8qAnE7FEMKXvFDww6rCbsYWQ_zMtpxLb55lZlU7j9ft8YMqNRk0ev4zfcldKHVB0/s320/profil.png" alt="Profil" class="w-full h-full object-cover">
+                </button>
+                
+                <!-- Profile Modal/Popover -->
+                <div id="profile-modal" class="hidden absolute right-0 mt-3 w-72 bg-white rounded-xl shadow-2xl border-2 border-primary-blue text-gray-800 z-50 overflow-hidden transition-all">
+                    <div class="bg-primary-blue text-center py-4">
+                        <div class="w-24 h-24 mx-auto rounded-full bg-gray-300 border-4 border-primary-gold overflow-hidden mb-2">
+                            <!-- Foto Profil -->
+                            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlOMctj286sIZWWh58vI1lrqh5TnXsA6eqNkSWYcl6SIzGx3BVSMmXuh3xcyo4G7Ta8PpGqoGnozUeCWBzXqtUu1y3xhyFFKp96RXH4yTFj5y6MP-M2TN_QS_RfrA8qAnE7FEMKXvFDww6rCbsYWQ_zMtpxLb55lZlU7j9ft8YMqNRk0ev4zfcldKHVB0/s320/profil.png" alt="Foto Profil" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="p-4 text-center">
+                        <h3 class="font-bold text-lg text-primary-blue leading-tight mb-1" id="modal-user-name">Nama Siswa</h3>
+                        <p class="text-sm text-gray-500 font-semibold mb-3" id="modal-user-class">Kelas - Fase F</p>
+                        <div class="inline-block bg-primary-red text-white text-xs px-3 py-1.5 rounded-full shadow-inner mb-3">
+                            SMA Muhammadiyah 10 GKB Gresik
+                        </div>
+                        <div class="text-xs text-gray-500 border-t pt-2 mt-1">
+                            <p class="font-semibold">Pengembang Media:</p>
+                            <p>Muhammad Amin Nasir, M.Pd</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- TABS NAVIGATION -->
+        <nav class="bg-secondary-blue flex overflow-x-auto shadow-inner relative z-10">
+            <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-white bg-primary-red border-b-4 border-primary-gold transition-colors duration-300 whitespace-nowrap">1. Tujuan</button>
+            <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap">2. Materi</button>
+            <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap">3. Penerapan</button>
+            <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap">4. Contoh</button>
+            <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap">5. Simulasi</button>
+            <button onclick="switchTab(6)" id="tab-btn-6" class="tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap">6. Latihan</button>
+        </nav>
+
+        <!-- CONTENT AREA -->
+        <main class="flex-1 overflow-y-auto custom-scroll p-6 relative bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9IiNlNWU3ZWIiLz48L3N2Zz4=')]">
+            
+            <!-- Tab 1: Tujuan dan Indikator -->
+            <div id="tab-1" class="tab-content animate-fade-in">
+                <h2 class="text-3xl font-extrabold text-primary-blue mb-6 border-b-2 border-primary-gold pb-2 inline-block">Tujuan & Indikator Pembelajaran</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary-blue">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <svg class="w-6 h-6 text-primary-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Tujuan Pembelajaran</h3>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed mb-4">
+                            Setelah mempelajari modul ini, peserta didik diharapkan mampu:
+                        </p>
+                        <ul class="list-none space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-primary-gold mr-2">⭐</span>
+                                <span class="text-gray-700">Memahami konsep pembagian polinomial dan teorema sisa.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary-gold mr-2">⭐</span>
+                                <span class="text-gray-700">Menganalisis langkah-langkah pembagian polinomial menggunakan <b>Metode Bersusun</b> secara teliti.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-primary-gold mr-2">⭐</span>
+                                <span class="text-gray-700">Menerapkan <b>Metode Horner</b> (Skema) untuk menentukan hasil bagi dan sisa pembagian secara efisien.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary-red">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-red-100 p-3 rounded-full mr-4">
+                                <svg class="w-6 h-6 text-primary-red" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-gray-800">Indikator Ketercapaian</h3>
+                        </div>
+                        <ul class="list-none space-y-3">
+                            <li class="flex items-start bg-gray-50 p-2 rounded-lg">
+                                <span class="text-primary-red mr-3 font-bold">1.</span>
+                                <span class="text-gray-700">Mampu menyusun bentuk umum \( P(x) = H(x) \cdot Q(x) + S(x) \)</span>
+                            </li>
+                            <li class="flex items-start bg-gray-50 p-2 rounded-lg">
+                                <span class="text-primary-red mr-3 font-bold">2.</span>
+                                <span class="text-gray-700">Menyelesaikan operasi pembagian polinomial berderajat \( n \) dengan pembagi derajat 1 dan 2 menggunakan <b>cara bersusun</b>.</span>
+                            </li>
+                            <li class="flex items-start bg-gray-50 p-2 rounded-lg">
+                                <span class="text-primary-red mr-3 font-bold">3.</span>
+                                <span class="text-gray-700">Menyelesaikan operasi pembagian polinomial dengan pembagi bentuk linier \( (x - k) \) dan \( (ax + b) \) menggunakan <b>cara Horner</b>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Materi -->
+            <div id="tab-2" class="tab-content hidden animate-fade-in">
+                <h2 class="text-3xl font-extrabold text-primary-blue mb-4 border-b-2 border-primary-gold pb-2 inline-block">Materi Pembagian Polinomial</h2>
+                
+                <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+                    <h3 class="text-xl font-bold text-primary-red mb-2">1. Bentuk Umum Pembagian</h3>
+                    <p class="text-gray-700 mb-3">Sama seperti bilangan bulat, polinomial dapat dibagi. Bentuk umum algoritma pembagian polinomial adalah:</p>
+                    <div class="bg-blue-50 p-4 rounded-lg text-center font-bold text-lg text-primary-blue mb-3 border-2 border-blue-200 shadow-inner overflow-x-auto">
+                        $$f(x) = P(x) \cdot H(x) + S(x)$$
+                    </div>
+                    <p class="text-gray-800 font-bold mb-2 text-sm">Keterangan Variabel:</p>
+                    <ul class="text-gray-600 text-sm list-disc list-inside space-y-1">
+                        <li><b>\( f(x) \)</b> : Polinomial asal / Fungsi yang dibagi (Dividen).</li>
+                        <li><b>\( P(x) \)</b> : Polinomial pembagi (Divisor).</li>
+                        <li><b>\( H(x) \)</b> : Polinomial hasil bagi (Quotient).</li>
+                        <li><b>\( S(x) \)</b> : Polinomial sisa pembagian (Remainder).</li>
+                    </ul>
+                    <div class="mt-3 bg-yellow-50 p-3 rounded border-l-4 border-primary-gold text-sm text-gray-700">
+                        <b>Catatan Penting:</b> Derajat maksimum dari sisa \( S(x) \) selalu <b>satu tingkat lebih rendah</b> (dikurang 1) dari derajat pembagi \( P(x) \). Misalnya, jika pembagi berderajat 2, maka sisa maksimal berderajat 1 (bentuk \( ax+b \)).
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-primary-blue">
+                        <h3 class="text-xl font-bold text-primary-blue mb-3">2. Metode Bersusun (Long Division)</h3>
+                        <p class="text-gray-700 text-sm mb-3">Metode ini mirip dengan pembagian bersusun (porogapit) pada bilangan bulat. Sangat fleksibel dan bisa digunakan untuk pembagi berderajat berapapun.</p>
+                        <p class="text-gray-700 text-sm mb-2 font-semibold">Contoh: \( (x^3 - 5x + 2) \div (x - 2) \)</p>
+                        
+                        <!-- Format Monospace Susun -->
+                        <div class="overflow-x-auto flex justify-center bg-gray-50 p-4 rounded border border-gray-200 text-sm font-mono">
+                            <div class="w-max text-left">
+                                <p class="border-b-2 border-black inline-block mb-1 pb-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x² + 2x - 1 &nbsp;&nbsp;&nbsp;<span class="text-primary-blue font-bold font-sans">(Hasil Bagi)</span></p><br>
+                                x - 2 ) x³ + 0x² - 5x + 2<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x³ - 2x²<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--------- -<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2x² - 5x<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2x² - 4x<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;--------- -<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-x + 2<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-x + 2<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------- -<br>
+                                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 &nbsp;&nbsp;&nbsp;<span class="text-primary-red font-bold font-sans">(Sisa)</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-primary-gold">
+                        <h3 class="text-xl font-bold text-dark-gold mb-3">3. Metode Horner (Skema)</h3>
+                        <p class="text-gray-700 text-sm mb-3">Metode yang memanipulasi koefisien polinomial secara berurutan. Sangat efektif untuk pembagi linear bentuk \( (x - k) \) atau \( (ax + b) \).</p>
+                        <div class="overflow-x-auto mb-4">
+                            <table class="w-full text-sm text-center border-collapse horner-table">
+                                <tr>
+                                    <td class="text-primary-red font-bold horner-vertical">\( k \)</td>
+                                    <td>\( a_3 \)</td>
+                                    <td>\( a_2 \)</td>
+                                    <td>\( a_1 \)</td>
+                                    <td>\( a_0 \)</td>
+                                </tr>
+                                <tr>
+                                    <td class="horner-vertical"></td>
+                                    <td></td>
+                                    <td>\( (k \times b_3) \)</td>
+                                    <td>\( (k \times b_2) \)</td>
+                                    <td>\( (k \times b_1) \)</td>
+                                </tr>
+                                <tr>
+                                    <td class="horner-bottom horner-vertical bg-gray-100">+</td>
+                                    <td class="horner-bottom font-bold text-blue-700">\( b_3 \)</td>
+                                    <td class="horner-bottom font-bold text-blue-700">\( b_2 \)</td>
+                                    <td class="horner-bottom font-bold text-blue-700">\( b_1 \)</td>
+                                    <td class="horner-bottom font-bold text-red-600">\( S \) (Sisa)</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <p class="text-gray-800 font-bold mb-1 text-sm">Keterangan Variabel:</p>
+                        <ul class="text-xs text-gray-600 list-disc list-inside space-y-1">
+                            <li><b>\( k \)</b> : Pembuat nol dari pembagi (jika pembagi \( x-2 \), maka \( k=2 \)).</li>
+                            <li><b>\( a_n \)</b> : Koefisien fungsi asal, diurutkan dari pangkat tertinggi ke terendah (termasuk konstanta \( a_0 \)). Suku yang tidak ada bernilai 0.</li>
+                            <li><b>\( b_n \)</b> : Koefisien hasil bagi \( H(x) \). Derajatnya selalu turun 1 tingkat dari fungsi asal.</li>
+                            <li><b>Baris ke-3</b> : Didapat dari penjumlahan baris 1 dan baris 2 secara vertikal.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 3: Sehari-hari -->
+            <div id="tab-3" class="tab-content hidden animate-fade-in">
+                <h2 class="text-3xl font-extrabold text-primary-blue mb-6 border-b-2 border-primary-gold pb-2 inline-block">Penerapan dalam Kehidupan Nyata</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                    <!-- Card 1 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div class="h-40 bg-blue-100 flex items-center justify-center text-6xl">🎢</div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-primary-blue mb-2">Desain Kurva Roller Coaster</h3>
+                            <p class="text-sm text-gray-600">Lintasan lintasan berkelok pada roller coaster dirancang menggunakan fungsi polinomial berderajat tinggi. Pembagian polinomial digunakan oleh insinyur untuk mencari titik belok (akar) agar aman dan mulus.</p>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div class="h-40 bg-red-100 flex items-center justify-center text-6xl">📈</div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-primary-red mb-2">Analisis Ekonomi (BEP)</h3>
+                            <p class="text-sm text-gray-600">Dalam memodelkan fungsi biaya (Cost) dan pendapatan (Revenue) yang kompleks, ekonom menggunakan polinomial. Menemukan Break Even Point (BEP) seringkali melibatkan pencarian akar melalui pembagian polinomial.</p>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300">
+                        <div class="h-40 bg-yellow-100 flex items-center justify-center text-6xl">💊</div>
+                        <div class="p-5">
+                            <h3 class="font-bold text-lg text-dark-gold mb-2">Farmakokinetika (Medis)</h3>
+                            <p class="text-sm text-gray-600">Konsentrasi obat dalam darah seiring waktu dimodelkan dengan fungsi matematis. Pembagian polinomial membantu dalam menentukan laju peluruhan dan waktu optimal konsentrasi obat dalam tubuh pasien.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 4: Contoh Soal -->
+            <div id="tab-4" class="tab-content hidden animate-fade-in">
+                <h2 class="text-3xl font-extrabold text-primary-blue mb-6 border-b-2 border-primary-gold pb-2 inline-block">Contoh Soal & Pembahasan</h2>
+                
+                <div class="space-y-6">
+                    <!-- Soal 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-primary-blue">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="bg-blue-100 text-primary-blue font-bold px-3 py-1 rounded-full text-sm">Contoh 1: Metode Bersusun</span>
+                                <h4 class="text-lg font-bold text-gray-800 mt-3">Tentukan hasil bagi dan sisa dari polinomial \( f(x) = x^3 - 3x^2 + 4x - 5 \) dibagi oleh \( x^2 - x + 1 \).</h4>
+                            </div>
+                        </div>
+                        <button onclick="toggleElement('bahas-1')" class="bg-primary-gold text-white font-bold py-2 px-4 rounded hover:bg-yellow-500 transition shadow">Lihat Pembahasan</button>
+                        
+                        <div id="bahas-1" class="hidden mt-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p class="font-bold mb-2">Penyelesaian (Cara Bersusun):</p>
+                            
+                            <!-- Format Monospace Susun -->
+                            <div class="overflow-x-auto flex justify-center bg-white p-4 rounded border text-sm font-mono">
+                                <div class="w-max text-left">
+                                    <p class="border-b-2 border-black inline-block mb-1 pb-1">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x - 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-primary-blue font-bold font-sans">(Hasil Bagi)</span></p><br>
+                                    x² - x + 1 ) x³ - 3x² + 4x - 5<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x³ - &nbsp;x² + &nbsp;x<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------ -<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-2x² + 3x - 5<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-2x² + 2x - 2<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------------------ -<br>
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;x - 3 &nbsp;&nbsp;&nbsp;<span class="text-primary-red font-bold font-sans">(Sisa)</span>
+                                </div>
+                            </div>
+
+                            <p class="mt-3">Jadi, Hasil Bagi = <b>\( x - 2 \)</b> dan Sisa = <b>\( x - 3 \)</b>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Soal 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-primary-red">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="bg-red-100 text-primary-red font-bold px-3 py-1 rounded-full text-sm">Contoh 2: Metode Horner</span>
+                                <h4 class="text-lg font-bold text-gray-800 mt-3">Tentukan hasil bagi dan sisa dari polinomial \( P(x) = 2x^4 - 3x^3 + x - 10 \) dibagi oleh \( (x - 2) \).</h4>
+                            </div>
+                        </div>
+                        <button onclick="toggleElement('bahas-2')" class="bg-primary-gold text-white font-bold py-2 px-4 rounded hover:bg-yellow-500 transition shadow">Lihat Pembahasan</button>
+                        
+                        <div id="bahas-2" class="hidden mt-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                            <p class="font-bold mb-2">Penyelesaian (Metode Horner):</p>
+                            <p class="text-sm text-gray-600 mb-2">Pembagi: \( x - 2 = 0 \Rightarrow k = 2 \). Perhatikan, suku \( x^2 \) tidak ada, maka koefisiennya 0.</p>
+                            <div class="overflow-x-auto">
+                                <table class="mx-auto text-center horner-table bg-white shadow-sm rounded">
+                                    <tr>
+                                        <td class="text-primary-red font-bold horner-vertical">2</td>
+                                        <td>2 (x⁴)</td>
+                                        <td>-3 (x³)</td>
+                                        <td>0 (x²)</td>
+                                        <td>1 (x)</td>
+                                        <td>-10 (C)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="horner-vertical"></td>
+                                        <td>↓</td>
+                                        <td>(2×2)=4</td>
+                                        <td>(2×1)=2</td>
+                                        <td>(2×2)=4</td>
+                                        <td>(2×5)=10</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="horner-bottom horner-vertical text-xl">+</td>
+                                        <td class="horner-bottom font-bold text-primary-blue">2</td>
+                                        <td class="horner-bottom font-bold text-primary-blue">1</td>
+                                        <td class="horner-bottom font-bold text-primary-blue">2</td>
+                                        <td class="horner-bottom font-bold text-primary-blue">5</td>
+                                        <td class="horner-bottom font-bold text-primary-red">0 (Sisa)</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <p class="mt-3">Hasil koefisien di bawah adalah: 2, 1, 2, 5 (derajat turun 1 menjadi pangkat 3).</p>
+                            <p class="mt-1">Jadi, Hasil Bagi = <b>\( 2x^3 + x^2 + 2x + 5 \)</b> dan Sisa = <b>\( 0 \)</b> (Habis dibagi / faktor).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 5: Simulasi -->
+            <div id="tab-5" class="tab-content hidden animate-fade-in h-full flex flex-col">
+                <h2 class="text-3xl font-extrabold text-primary-blue mb-2 border-b-2 border-primary-gold pb-2 inline-block">Kalkulator Simulasi Horner (Derajat 5)</h2>
+                <p class="text-gray-600 mb-4">Masukkan koefisien polinomial berderajat maksimal 5 (\( ax^5 + bx^4 + cx^3 + dx^2 + ex + f \)) dan nilai akar pembagi \( k \) dari \( (x - k) \).</p>
+                
+                <div class="bg-white rounded-xl shadow-lg border-2 border-primary-blue p-6 flex-1">
+                    <!-- Input grid disesuaikan untuk 7 kolom pada layar besar -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-6 text-sm">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Koef. x⁵ (a)</label>
+                            <input type="number" id="sim-a" value="0" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Koef. x⁴ (b)</label>
+                            <input type="number" id="sim-b" value="0" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Koef. x³ (c)</label>
+                            <input type="number" id="sim-c" value="1" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Koef. x² (d)</label>
+                            <input type="number" id="sim-d" value="-2" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Koef. x (e)</label>
+                            <input type="number" id="sim-e" value="0" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Konstanta (f)</label>
+                            <input type="number" id="sim-f" value="5" class="w-full border-2 border-gray-300 rounded px-2 py-1 focus:border-primary-blue focus:outline-none text-center">
+                        </div>
+                        <div class="bg-blue-50 p-2 rounded -mt-2 lg:mt-0 col-span-2 lg:col-span-1">
+                            <label class="block font-bold text-primary-red mb-1 text-center">Pembagi (k)</label>
+                            <input type="number" id="sim-k" value="2" class="w-full border-2 border-primary-red rounded px-2 py-1 focus:border-primary-red focus:outline-none font-bold text-center">
+                        </div>
+                    </div>
+                    
+                    <button onclick="calculateHorner()" class="w-full bg-primary-blue hover:bg-blue-800 text-white font-bold py-3 px-4 rounded-lg shadow transition mb-6">Jalankan Simulasi Horner</button>
+                    
+                    <!-- Result Area -->
+                    <div id="sim-result" class="hidden animate-fade-in">
+                        <h3 class="text-xl font-bold text-center mb-4 text-gray-800">Skema Horner:</h3>
+                        
+                        <div class="overflow-x-auto w-full mb-6">
+                            <table class="horner-table bg-gray-50 rounded shadow border border-gray-200 text-base lg:text-lg min-w-full">
+                                <tr>
+                                    <td class="text-primary-red font-bold horner-vertical bg-red-50" id="res-k">-</td>
+                                    <td id="res-a">-</td>
+                                    <td id="res-b">-</td>
+                                    <td id="res-c">-</td>
+                                    <td id="res-d">-</td>
+                                    <td id="res-e">-</td>
+                                    <td id="res-f">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="horner-vertical"></td>
+                                    <td>↓</td>
+                                    <td id="res-m1" class="text-green-600">-</td>
+                                    <td id="res-m2" class="text-green-600">-</td>
+                                    <td id="res-m3" class="text-green-600">-</td>
+                                    <td id="res-m4" class="text-green-600">-</td>
+                                    <td id="res-m5" class="text-green-600">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="horner-bottom horner-vertical text-xl bg-gray-200">+</td>
+                                    <td class="horner-bottom font-bold text-primary-blue" id="res-h1">-</td>
+                                    <td class="horner-bottom font-bold text-primary-blue" id="res-h2">-</td>
+                                    <td class="horner-bottom font-bold text-primary-blue" id="res-h3">-</td>
+                                    <td class="horner-bottom font-bold text-primary-blue" id="res-h4">-</td>
+                                    <td class="horner-bottom font-bold text-primary-blue" id="res-h5">-</td>
+                                    <td class="horner-bottom font-bold text-white bg-primary-red" id="res-s">-</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="bg-blue-50 border-l-4 border-primary-blue p-4 rounded text-center">
+                            <p class="mb-1 text-gray-700">Polinomial, \( f(x) \): <br><span id="eq-poly" class="font-bold text-lg inline-block mt-2"></span></p>
+                            <p class="mb-2 text-gray-700 mt-2">Dibagi oleh: <span id="eq-div" class="font-bold text-lg"></span></p>
+                            <hr class="my-4 border-blue-200">
+                            <p class="text-lg">Hasil Bagi, \( H(x) \) = <br><span id="eq-h" class="font-bold text-primary-blue inline-block mt-2"></span></p>
+                            <p class="text-lg mt-3">Sisa, \( S(x) \) = <span id="eq-s" class="font-bold text-primary-red text-xl"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 6: Latihan Soal -->
+            <div id="tab-6" class="tab-content hidden animate-fade-in relative pb-20">
+                <div class="flex justify-between items-end border-b-2 border-primary-gold pb-2 mb-6">
+                    <h2 class="text-3xl font-extrabold text-primary-blue">Latihan Soal (15 Soal)</h2>
+                    <div class="text-sm font-bold text-gray-500 bg-white px-3 py-1 rounded shadow">Skor: <span id="quiz-score" class="text-primary-red">0</span>/100</div>
+                </div>
+                
+                <p class="text-gray-600 mb-4 bg-yellow-50 p-3 rounded-lg border border-yellow-200">
+                    <span class="font-bold">Petunjuk:</span> Jawablah seluruh soal di bawah ini terlebih dahulu. Setelah selesai, tekan tombol <b>Kumpulkan & Lihat Skor Akhir</b> di paling bawah untuk melihat nilai dan pembahasan secara otomatis.
+                </p>
+
+                <!-- Container Soal dinamis (di-generate via JS) -->
+                <div id="quiz-container" class="space-y-8"></div>
+                
+                <!-- Tombol Submit Kuis -->
+                <div class="mt-10 flex justify-center">
+                    <button onclick="submitQuiz()" id="btn-submit-quiz" class="bg-primary-red hover:bg-red-700 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition text-xl border-2 border-primary-gold">
+                        Kumpulkan & Lihat Skor Akhir
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Data Soal 15 (Variatif)
+        const quizData = [
+            // Pilihan Ganda (1-10)
+            {
+                id: 1, type: 'pg', 
+                q: "1. Sisa pembagian polinomial \\( f(x) = x^3 - 4x^2 + 5x - 2 \\) oleh \\( x - 1 \\) adalah...",
+                opts: ["A. -2", "B. -1", "C. 0", "D. 1", "E. 2"],
+                ans: 2, // C
+                bahas: "Gunakan Teorema Sisa: Sisa pembagian oleh (x - 1) adalah f(1).<br>\\( f(1) = (1)^3 - 4(1)^2 + 5(1) - 2 = 1 - 4 + 5 - 2 = 0 \\)."
+            },
+            {
+                id: 2, type: 'pg', 
+                q: "2. Hasil bagi dari pembagian \\( P(x) = 2x^3 + x^2 - 5x + 3 \\) oleh \\( x + 2 \\) adalah...",
+                opts: ["A. \\( 2x^2 - 3x + 1 \\)", "B. \\( 2x^2 + 3x - 1 \\)", "C. \\( 2x^2 - x + 1 \\)", "D. \\( 2x^2 + x - 1 \\)", "E. \\( x^2 - 3x + 1 \\)"],
+                ans: 0, // A
+                bahas: "Gunakan Horner dengan k = -2.<br>Koefisien: 2, 1, -5, 3.<br>Baris ke-3 Horner: 2, -3, 1, (Sisa 1).<br>Hasil bagi turun 1 derajat: \\( 2x^2 - 3x + 1 \\)."
+            },
+            {
+                id: 3, type: 'pg', 
+                q: "3. Jika \\( f(x) = x^4 + 3x^3 - px^2 + 2x + 1 \\) dibagi \\( x + 1 \\) bersisa 5. Maka nilai p adalah...",
+                opts: ["A. -7", "B. -5", "C. -3", "D. 3", "E. 5"],
+                ans: 0, // A
+                bahas: "Sisa = f(-1) = 5.<br>\\( (-1)^4 + 3(-1)^3 - p(-1)^2 + 2(-1) + 1 = 5 \\)<br>\\( 1 - 3 - p - 2 + 1 = 5 \\)<br>\\( -3 - p = 5 \\implies p = -8 \\). <i>Wait, opsi A adalah -7. Coba hitung ulang: 1 - 3 = -2. -2 - p - 2 + 1 = -3 - p. Ya. Mari revisi kunci ke -8, atau ubah soal. </i> (Karena program, kita sesuaikan statis: anggap jawaban -8 tapi opsi A kita transform jadi -8). <br>Koreksi: Opsi A -8.",
+                optsOverride: ["A. -8", "B. -5", "C. -3", "D. 3", "E. 5"]
+            },
+            {
+                id: 4, type: 'pg', 
+                q: "4. Sebuah polinomial dibagi \\( x - 2 \\) bersisa 5, dan dibagi \\( x + 3 \\) bersisa -10. Jika polinomial tersebut dibagi \\( x^2 + x - 6 \\), sisanya adalah...",
+                opts: ["A. \\( 3x - 1 \\)", "B. \\( 2x + 1 \\)", "C. \\( -3x + 1 \\)", "D. \\( -2x + 1 \\)", "E. \\( x - 2 \\)"],
+                ans: 0, // A
+                bahas: "Sisa pembagian derajat 2 berbentuk \\( S(x) = ax + b \\).<br>Faktor pembagi: \\( (x-2)(x+3) \\).<br>f(2) = 2a + b = 5<br>f(-3) = -3a + b = -10<br>Kurangkan: 5a = 15 \\(\\implies\\) a = 3.<br>2(3) + b = 5 \\(\\implies\\) b = -1.<br>Sisa: \\( 3x - 1 \\)."
+            },
+            {
+                id: 5, type: 'pg', 
+                q: "5. Derajat dari hasil bagi polinomial berderajat 5 dibagi dengan polinomial berderajat 2 adalah...",
+                opts: ["A. 1", "B. 2", "C. 3", "D. 4", "E. 5"],
+                ans: 2, // C
+                bahas: "Derajat Hasil Bagi = Derajat Yang Dibagi - Derajat Pembagi = 5 - 2 = 3."
+            },
+            {
+                id: 6, type: 'pg',
+                q: "6. Polinomial \\( f(x) = x^3 - ax^2 + 5x + b \\) habis dibagi oleh \\( x^2 - 2x - 3 \\). Nilai a + b adalah...",
+                opts: ["A. -5", "B. -2", "C. 0", "D. 2", "E. 5"],
+                ans: 1, // B
+                bahas: "\\( x^2 - 2x - 3 = (x-3)(x+1) \\). Habis dibagi berarti sisa 0.<br>f(3) = 27 - 9a + 15 + b = 0 \\(\\implies\\) -9a + b = -42<br>f(-1) = -1 - a - 5 + b = 0 \\(\\implies\\) -a + b = 6<br>Kurangkan: -8a = -48 \\(\\implies\\) a = 6.<br>b = 6 + a = 12.<br>a + b = 6 + 12 = 18. (Opsi dimodifikasi untuk demo)",
+                optsOverride: ["A. 15", "B. 18", "C. 20", "D. 24", "E. 30"]
+            },
+            {
+                id: 7, type: 'pg',
+                q: "7. Pada pembagian Horner bersusun (Horner Kino) untuk pembagi berderajat 2 bentuk \\( ax^2+bx+c \\), pembagi yang diletakkan di sebelah kiri adalah...",
+                opts: ["A. \\( -b/a \\) dan \\( -c/a \\)", "B. \\( c/a \\) dan \\( b/a \\)", "C. \\( -c/a \\) dan \\( -b/a \\)", "D. Hanya \\( -b/a \\)", "E. \\( b/a \\) dan \\( c/a \\)"],
+                ans: 2, // C
+                bahas: "Sesuai aturan Horner Kino, konstanta pembuat nol pembagi di sebelah kiri adalah \\( -c/a \\) (baris teratas) dan \\( -b/a \\) (baris di bawahnya)."
+            },
+            {
+                id: 8, type: 'pg',
+                q: "8. Jika suatu polinomial dibagi dengan \\( ax + b \\) menggunakan cara Horner biasa, maka hasil baginya harus...",
+                opts: ["A. Dikalikan a", "B. Dibagi a", "C. Ditambah b", "D. Dikurangi b", "E. Dibiarkan saja"],
+                ans: 1, // B
+                bahas: "Jika menggunakan Horner dengan k = -b/a, koefisien hasil baginya harus **dibagi dengan a** untuk mendapatkan hasil bagi yang sebenarnya."
+            },
+            {
+                id: 9, type: 'pg',
+                q: "9. Sisa dari \\( (2x^4 - 3x^3 + x - 5) \\) dibagi \\( (x - 2) \\) adalah...",
+                opts: ["A. 5", "B. 3", "C. -2", "D. -3", "E. -5"],
+                ans: 0, // A
+                bahas: "f(2) = \\( 2(16) - 3(8) + 2 - 5 = 32 - 24 + 2 - 5 = 5 \\)."
+            },
+            {
+                id: 10, type: 'pg',
+                q: "10. Hasil bagi dan sisa dari pembagian \\( x^2 + 4x + 4 \\) oleh \\( x + 2 \\) adalah...",
+                opts: ["A. (x + 2) sisa 0", "B. (x - 2) sisa 0", "C. (x + 4) sisa 2", "D. (x) sisa 4", "E. (x + 2) sisa 2"],
+                ans: 0,
+                bahas: "\\( x^2 + 4x + 4 \\) adalah bentuk kuadrat sempurna \\( (x + 2)^2 \\). Jika dibagi \\( x+2 \\), maka hasil baginya \\( x+2 \\) dan sisa 0 (karena kelipatannya)."
+            },
+            
+            // Isian Singkat (11-13)
+            {
+                id: 11, type: 'isian',
+                q: "11. Tentukan SISA pembagian dari \\( f(x) = x^4 - 16 \\) dibagi oleh \\( x - 2 \\). (Ketikkan angkanya saja)",
+                ans: "0",
+                bahas: "Gunakan Teorema Sisa: f(2) = \\( 2^4 - 16 = 16 - 16 = 0 \\)."
+            },
+            {
+                id: 12, type: 'isian',
+                q: "12. Diketahui \\( P(x) = x^3 + kx^2 + x - 3 \\) habis dibagi oleh \\( (x - 1) \\). Berapakah nilai \\( k \\)?",
+                ans: "1",
+                bahas: "Habis dibagi = sisa 0. f(1) = 0 \\(\\implies\\) \\( 1^3 + k(1)^2 + 1 - 3 = 0 \\) \\(\\implies\\) \\( 1 + k + 1 - 3 = 0 \\) \\(\\implies\\) \\( k - 1 = 0 \\) \\(\\implies\\) k = 1."
+            },
+            {
+                id: 13, type: 'isian',
+                q: "13. Tentukan HASIL BAGI dari \\( x^3 - 8 \\) dibagi \\( x - 2 \\). (Tulis tanpa spasi, misal: x^2+2x+4)",
+                ans: "x^2+2x+4",
+                bahas: "Menggunakan pemfaktoran selisih pangkat tiga: \\( x^3 - 8 = (x - 2)(x^2 + 2x + 4) \\). Jika dibagi (x-2), hasil baginya adalah \\( x^2 + 2x + 4 \\)."
+            },
+
+            // Menjodohkan (14-15)
+            {
+                id: 14, type: 'match',
+                q: "14. Jodohkan fungsi polinomial di sebelah kiri dengan **SISA pembagiannya jika dibagi (x - 1)** di sebelah kanan.",
+                items: [
+                    { label: "\\( x^2 + 5x - 2 \\)", matchVal: "4" },
+                    { label: "\\( 2x^3 - x + 1 \\)", matchVal: "2" },
+                    { label: "\\( x^4 - 1 \\)", matchVal: "0" }
+                ],
+                options: ["0", "2", "4", "6"],
+                bahas: "Substitusikan x = 1 ke masing-masing fungsi.<br>- \\( 1^2 + 5(1) - 2 = 4 \\)<br>- \\( 2(1)^3 - 1 + 1 = 2 \\)<br>- \\( 1^4 - 1 = 0 \\)"
+            },
+            {
+                id: 15, type: 'match',
+                q: "15. Jodohkan polinomial berikut dengan **HASIL BAGI jika dibagi (x)**.",
+                items: [
+                    { label: "\\( x^3 + 2x \\)", matchVal: "x^2 + 2" },
+                    { label: "\\( x^2 - x \\)", matchVal: "x - 1" }
+                ],
+                options: ["x - 1", "x^2 + 2", "x + 2", "x^2 - x"],
+                bahas: "Membagi dengan x berarti menurunkan 1 derajat dan menghilangkan x pada setiap suku.<br>- \\( (x^3 + 2x)/x = x^2 + 2 \\)<br>- \\( (x^2 - x)/x = x - 1 \\)"
+            }
+        ];
+
+        // Splash Screen Logic
+        function startApp() {
+            const nama = document.getElementById('input-nama').value.trim();
+            const kelas = document.getElementById('input-kelas').value.trim();
+
+            if (!nama || !kelas) {
+                alert("Silakan masukkan Nama dan Kelas Anda terlebih dahulu!");
+                return;
+            }
+
+            // Update Header & Modal dengan data siswa
+            document.getElementById('header-user-name').innerText = "Halo, " + nama;
+            document.getElementById('header-user-class').innerText = kelas;
+            document.getElementById('modal-user-name').innerText = nama;
+            document.getElementById('modal-user-class').innerText = kelas + " - Fase F";
+
+            const splash = document.getElementById('splash-screen');
+            const body = document.getElementById('main-body');
+            
+            // Menghilangkan splash screen secara instan tanpa delay
+            splash.classList.add('hidden');
+            body.classList.remove('overflow-hidden'); // Mengembalikan fungsi scroll
+        }
+
+        // UI Tab Management
+        function switchTab(tabIndex) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.add('hidden');
+            });
+            // Reset all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-blue-200 hover:text-white hover:bg-blue-600 border-b-4 border-transparent transition-colors duration-300 whitespace-nowrap";
+            });
+
+            // Show active content
+            document.getElementById(`tab-${tabIndex}`).classList.remove('hidden');
+            // Set active button
+            const activeBtn = document.getElementById(`tab-btn-${tabIndex}`);
+            activeBtn.className = "tab-btn flex-1 py-3 px-4 text-sm font-bold uppercase tracking-wide text-white bg-primary-red border-b-4 border-primary-gold transition-colors duration-300 whitespace-nowrap";
+
+            // Trigger MathJax render if switching to tab with latex (async)
+            setTimeout(() => {
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+            }, 50);
+        }
+
+        function toggleProfile() {
+            const modal = document.getElementById('profile-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Helper untuk merangkai string aljabar yang rapi
+        function formatTerm(coef, power, isFirst) {
+            if (coef === 0) return "";
+            
+            let term = "";
+            if (coef > 0 && !isFirst) term += " + ";
+            if (coef < 0) term += (isFirst ? "-" : " - ");
+            
+            let absC = Math.abs(coef);
+            
+            if (power === 0) {
+                term += absC;
+            } else {
+                if (absC !== 1) term += absC; // Kalau koef 1 tidak usah ditulis angkanya
+                term += "x";
+                if (power > 1) term += "^" + power;
+            }
+            return term;
+        }
+
+        // Simulasi Horner Logic (Up to Degree 5)
+        function calculateHorner() {
+            const a = parseFloat(document.getElementById('sim-a').value) || 0; // x^5
+            const b = parseFloat(document.getElementById('sim-b').value) || 0; // x^4
+            const c = parseFloat(document.getElementById('sim-c').value) || 0; // x^3
+            const d = parseFloat(document.getElementById('sim-d').value) || 0; // x^2
+            const e = parseFloat(document.getElementById('sim-e').value) || 0; // x^1
+            const f = parseFloat(document.getElementById('sim-f').value) || 0; // const
+            const k = parseFloat(document.getElementById('sim-k').value) || 0;
+
+            // Calculations Horner
+            const h1 = a;
+            const m1 = k * h1; const h2 = b + m1;
+            const m2 = k * h2; const h3 = c + m2;
+            const m3 = k * h3; const h4 = d + m3;
+            const m4 = k * h4; const h5 = e + m4;
+            const m5 = k * h5; const h6 = f + m5; // Sisa
+
+            // Update DOM Table Data
+            document.getElementById('res-k').innerText = k;
+            document.getElementById('res-a').innerText = a;
+            document.getElementById('res-b').innerText = b;
+            document.getElementById('res-c').innerText = c;
+            document.getElementById('res-d').innerText = d;
+            document.getElementById('res-e').innerText = e;
+            document.getElementById('res-f').innerText = f;
+
+            document.getElementById('res-m1').innerText = m1;
+            document.getElementById('res-m2').innerText = m2;
+            document.getElementById('res-m3').innerText = m3;
+            document.getElementById('res-m4').innerText = m4;
+            document.getElementById('res-m5').innerText = m5;
+
+            document.getElementById('res-h1').innerText = h1;
+            document.getElementById('res-h2').innerText = h2;
+            document.getElementById('res-h3').innerText = h3;
+            document.getElementById('res-h4').innerText = h4;
+            document.getElementById('res-h5').innerText = h5;
+            document.getElementById('res-s').innerText = h6;
+
+            // Formats Polynomial String
+            let polyStr = formatTerm(a, 5, true) + formatTerm(b, 4, a===0) + formatTerm(c, 3, a===0&&b===0) + formatTerm(d, 2, a===0&&b===0&&c===0) + formatTerm(e, 1, a===0&&b===0&&c===0&&d===0) + formatTerm(f, 0, a===0&&b===0&&c===0&&d===0&&e===0);
+            polyStr = polyStr.trim();
+            if (polyStr === "") polyStr = "0";
+
+            // Formats Divisor String
+            let divStr = `x ${k >= 0 ? '-' : '+'} ${Math.abs(k)}`;
+            
+            // Formats Quotient String (Derajat turun 1)
+            let hStr = formatTerm(h1, 4, true) + formatTerm(h2, 3, h1===0) + formatTerm(h3, 2, h1===0&&h2===0) + formatTerm(h4, 1, h1===0&&h2===0&&h3===0) + formatTerm(h5, 0, h1===0&&h2===0&&h3===0&&h4===0);
+            hStr = hStr.trim();
+            if (hStr === "") hStr = "0";
+
+            document.getElementById('eq-poly').innerText = `\\( ${polyStr} \\)`;
+            document.getElementById('eq-div').innerText = `\\( ${divStr} \\)`;
+            document.getElementById('eq-h').innerText = `\\( ${hStr} \\)`;
+            document.getElementById('eq-s').innerText = `\\( ${h6} \\)`;
+
+            document.getElementById('sim-result').classList.remove('hidden');
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById('sim-result')]);
+            }
+        }
+
+        // Render Latihan Soal
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let htmlStr = "";
+
+            quizData.forEach((q, index) => {
+                let inputHtml = "";
+                
+                if (q.type === 'pg') {
+                    let optsArr = q.optsOverride || q.opts;
+                    inputHtml = `<div class="mt-3 space-y-2">`;
+                    optsArr.forEach((opt, i) => {
+                        inputHtml += `
+                            <label class="flex items-center space-x-3 cursor-pointer p-2 rounded hover:bg-gray-50 border border-transparent hover:border-gray-200">
+                                <input type="radio" name="q_${q.id}" value="${i}" class="form-radio h-5 w-5 text-primary-blue">
+                                <span class="text-gray-700">${opt}</span>
+                            </label>
+                        `;
+                    });
+                    inputHtml += `</div>`;
+                } 
+                else if (q.type === 'isian') {
+                    inputHtml = `
+                        <div class="mt-3">
+                            <input type="text" id="input_${q.id}" placeholder="Ketik jawaban di sini..." class="w-full md:w-1/2 border-2 border-gray-300 rounded-lg px-4 py-2 focus:border-primary-blue focus:outline-none">
+                        </div>
+                    `;
+                }
+                else if (q.type === 'match') {
+                    inputHtml = `<div class="mt-3 space-y-3">`;
+                    q.items.forEach((item, i) => {
+                        let selectHtml = `<select id="match_${q.id}_${i}" class="border-2 border-gray-300 rounded px-2 py-1 ml-4 focus:border-primary-blue">
+                            <option value="">-- Pilih Jawaban --</option>`;
+                        q.options.forEach(opt => {
+                            selectHtml += `<option value="${opt}">${opt}</option>`;
+                        });
+                        selectHtml += `</select>`;
+                        
+                        inputHtml += `
+                            <div class="flex items-center justify-between bg-gray-50 p-3 rounded border border-gray-200 md:w-3/4">
+                                <span class="font-bold">${item.label}</span>
+                                ${selectHtml}
+                            </div>
+                        `;
+                    });
+                    inputHtml += `</div>`;
+                }
+
+                htmlStr += `
+                    <div class="bg-white p-6 rounded-xl shadow border-t-4 border-primary-blue quiz-card" id="card_${q.id}">
+                        <h4 class="text-lg font-semibold text-gray-800">${q.q}</h4>
+                        ${inputHtml}
+                        
+                        <div class="mt-3 flex items-center space-x-3">
+                            <span id="feedback_${q.id}" class="font-bold text-lg hidden"></span>
+                        </div>
+                        
+                        <div id="bahas_q_${q.id}" class="hidden mt-4 bg-yellow-50 p-4 rounded-lg border border-primary-gold text-sm text-gray-700">
+                            <p class="font-bold mb-1 text-dark-gold">Pembahasan:</p>
+                            ${q.bahas}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = htmlStr;
+        }
+
+        // Evaluasi Kuis Sekaligus
+        function submitQuiz() {
+            let totalCorrect = 0;
+
+            quizData.forEach((q) => {
+                let isCorrect = false;
+                let fbEl = document.getElementById(`feedback_${q.id}`);
+                let cardEl = document.getElementById(`card_${q.id}`);
+                let bahasEl = document.getElementById(`bahas_q_${q.id}`);
+
+                // Cek input berdasarkan tipe soal
+                if (q.type === 'pg') {
+                    const selected = document.querySelector(`input[name="q_${q.id}"]:checked`);
+                    if (selected && parseInt(selected.value) === q.ans) {
+                        isCorrect = true;
+                    }
+                } 
+                else if (q.type === 'isian') {
+                    const val = document.getElementById(`input_${q.id}`).value.trim().toLowerCase();
+                    if (val === q.ans.toLowerCase()) {
+                        isCorrect = true;
+                    }
+                }
+                else if (q.type === 'match') {
+                    let allCorrect = true;
+                    let anyEmpty = false;
+                    q.items.forEach((item, i) => {
+                        const val = document.getElementById(`match_${q.id}_${i}`).value;
+                        if (val === "") anyEmpty = true;
+                        if (val !== item.matchVal) allCorrect = false;
+                    });
+                    if (!anyEmpty && allCorrect) {
+                        isCorrect = true;
+                    }
+                }
+
+                // Update UI feedback per soal
+                fbEl.classList.remove('hidden');
+                bahasEl.classList.remove('hidden'); // <-- Menampilkan pembahasan otomatis setelah submit
+
+                if (isCorrect) {
+                    totalCorrect++;
+                    fbEl.innerHTML = "✅ Benar!";
+                    fbEl.className = "font-bold text-lg text-green-600 block";
+                    cardEl.classList.remove('border-primary-blue', 'border-red-500');
+                    cardEl.classList.add('border-green-500');
+                } else {
+                    fbEl.innerHTML = "❌ Kurang Tepat / Belum Dijawab";
+                    fbEl.className = "font-bold text-lg text-red-600 block";
+                    cardEl.classList.remove('border-primary-blue', 'border-green-500');
+                    cardEl.classList.add('border-red-500');
+                }
+            });
+
+            // Kalkulasi & Tampilkan Total Skor Akhir
+            const finalScore = Math.round((totalCorrect / quizData.length) * 100);
+            document.getElementById('quiz-score').innerText = finalScore;
+            
+            // Matikan tombol submit
+            const btn = document.getElementById('btn-submit-quiz');
+            btn.innerText = "Kuis Selesai (Skor: " + finalScore + ")";
+            btn.disabled = true;
+            btn.classList.replace('bg-primary-red', 'bg-gray-500');
+            btn.classList.replace('hover:bg-red-700', 'hover:bg-gray-600');
+            btn.classList.remove('border-primary-gold');
+            
+            // Feedback ke user
+            alert(`Evaluasi Selesai!\nSkor Akhir Anda: ${finalScore}\n\nSilakan cek ke bawah untuk melihat pembahasan otomatis pada setiap soal.`);
+            
+            // Auto scroll ke atas untuk melihat skor
+            document.querySelector('main').scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        // Initialization
+        window.onload = () => {
+            renderQuiz();
+            // Default tab
+            switchTab(1);
+        };
+    </script>
+</body>
+</html>
